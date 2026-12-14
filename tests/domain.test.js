@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {chooseAssignee,canTransition} from '../lib/domain.js';
+const members=[{userId:'a',active:true,capacity:1},{userId:'b',active:true,capacity:2}];
+test('capacity normalizes pending effort',()=>assert.equal(chooseAssignee(members,[{id:'1',assigneeId:'a',status:'todo',effort:3},{id:'2',assigneeId:'b',status:'doing',effort:4}]).id,'b'));
+test('completed tasks do not add load',()=>assert.equal(chooseAssignee(members,[{id:'1',assigneeId:'a',status:'done',effort:10}]).id,'a'));
+test('reassignment excludes current task',()=>assert.equal(chooseAssignee(members,[{id:'x',assigneeId:'a',status:'todo',effort:10}],'x').id,'a'));
+test('inactive members excluded',()=>assert.equal(chooseAssignee([{...members[0],active:false},members[1]],[]).id,'b'));
+test('empty candidate set',()=>assert.equal(chooseAssignee([],[]),null));
+test('tie breaking is stable',()=>assert.equal(chooseAssignee([...members].reverse(),[]).id,'a'));
+test('only specified state transitions allowed',()=>{assert.ok(canTransition('todo','doing'));assert.ok(canTransition('doing','done'));assert.equal(canTransition('done','doing'),false);assert.equal(canTransition('todo','done'),false);});

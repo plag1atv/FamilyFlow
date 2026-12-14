@@ -1,0 +1,6 @@
+{
+  "name": "familyflow-coursework", "version": "1.0.0", "private": true,
+  "type": "module", "engines": {"node": ">=22"},
+  "scripts": {"gateway":"node gateway.js", "auth":"node services/auth.js", "family":"node services/family.js", "tasks":"node services/tasks.js", "seed":"node scripts/seed.js", "test":"node --test tests/*.test.js", "check":"node scripts/check.js"},
+  "dependencies": {"express":"5.1.0", "mongodb":"6.16.0"}
+}
